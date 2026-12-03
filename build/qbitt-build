@@ -1,0 +1,93 @@
+sudo apt update
+sudo apt install -y git cmake ninja-build build-essential pkg-config debhelper \
+  libboost-dev libssl-dev zlib1g-dev libtorrent-rasterbar-dev \
+  qt6-base-dev qt6-base-private-dev qt6-svg-dev qt6-tools-dev \
+  qt6-tools-dev-tools qt6-l10n-tools
+
+cd ~/hdd/git-download
+git clone --depth=1 https://github.com
+cd qBittorrent-Enhanced-Edition
+
+
+第三步：创建 debian/ 打包配置文件
+
+这里有两个关键细节：
+1. qBittorrent 需要显式指定 CMake 开启 Qt6，并禁用调试符号包（直接加上 export DEB_BUILD_OPTIONS="noddebs" 就不会再生成多余的 -dbgsym.deb 了）。
+2. 如果你系统里同时装了官方原版 qbittorrent，可以通过 Conflicts 和 Replaces 声明无缝替换。
+依次执行以下命令生成配置：
+
+1. 创建基础目录与兼容级别：
+mkdir -p debian/source
+echo "3.0 (native)" > debian/source/format
+echo "13" > debian/compat
+
+2.创建 debian/control：
+cat << 'EOF' > debian/control
+Source: qbittorrent-enhanced
+Section: net
+Priority: optional
+Maintainer: Local Builder <builder@localhost>
+Build-Depends: debhelper, cmake, ninja-build, build-essential, pkg-config,
+               libboost-dev, libssl-dev, zlib1g-dev, libtorrent-rasterbar-dev,
+               qt6-base-dev, qt6-base-private-dev, qt6-svg-dev, qt6-tools-dev,
+               qt6-tools-dev-tools, qt6-l10n-tools
+Standards-Version: 4.6.2
+
+Package: qbittorrent-enhanced
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, libqt6svg6
+Conflicts: qbittorrent
+Replaces: qbittorrent
+Description: qBittorrent Enhanced Edition
+ A bittorrent client based on qBittorrent with extra features like auto-banning leechers.
+EOF
+
+3.创建 debian/rules（指定 Ninja 构建、Qt6 以及跳过调试包）:
+cat << 'EOF' > debian/rules
+#!/usr/bin/make -f
+export DEB_BUILD_OPTIONS=noddebs
+
+%:
+	dh $@ --buildsystem=cmake+ninja
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DQT6=ON -DVERBOSE_CONFIGURE=ON
+EOF
+chmod +x debian/rules
+
+4.创建 debian/changelog（建议填入当前源码的实际版本号，如 5.1.4.10-1）：
+cat << 'EOF' > debian/changelog
+qbittorrent-enhanced (5.1.4.10-1) unstable; urgency=medium
+
+  * Local build of qBittorrent Enhanced Edition.
+
+ -- Local Builder <builder@localhost>  Thu, 03 Dec 2026 08:00:00 +0100
+EOF
+
+5.开始编译:
+dpkg-buildpackage -us -uc -b -j$(nproc)
+
+____________________________________________________
+
+如遇报错：
+编译本身已经成功通过了！ 报错是因为 dh_auto_test 默认尝试运行 ninja test，但 qBittorrent 默认构建配置里没有开启单元测试目标（所以找不到 test 目标）。
+只需要在 debian/rules 中覆盖并跳过测试阶段（override_dh_auto_test:）即可立即完成打包。
+
+在源码目录中运行以下命令更新 debian/rules：
+cat << 'EOF' > debian/rules
+#!/usr/bin/make -f
+export DEB_BUILD_OPTIONS=noddebs
+
+%:
+	dh $@ --buildsystem=cmake+ninja
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DQT6=ON -DVERBOSE_CONFIGURE=ON
+
+override_dh_auto_test:
+EOF
+chmod +x debian/rules
+
+重新编译：
+dpkg-buildpackage -us -uc -b -nc
+

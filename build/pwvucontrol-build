@@ -1,0 +1,69 @@
+sudo apt update
+sudo apt install -y git meson ninja-build rustc cargo pkg-config \
+  debhelper dh-cargo dpkg-dev \
+  libgtk-4-dev libadwaita-1-dev libpipewire-0.3-dev libwireplumber-0.5-dev
+
+git clone https://github.com
+cd pwvucontrol
+
+1.创建 debian 目录及核心控制文件:
+mkdir -p debian/source
+echo "3.0 (native)" > debian/source/format
+
+2.创建 debian/control（声明构建与运行依赖）:
+cat << 'EOF' > debian/control
+Source: pwvucontrol
+Section: sound
+Priority: optional
+Maintainer: Local Builder <builder@localhost>
+Build-Depends: debhelper-compat (= 13), meson, ninja-build, rustc, cargo, pkg-config,
+               libgtk-4-dev, libadwaita-1-dev, libpipewire-0.3-dev, libwireplumber-0.5-dev
+Standards-Version: 4.6.2
+
+Package: pwvucontrol
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: PipeWire Volume Control
+ A volume control tool for PipeWire written in Rust and GTK4/Libadwaita.
+EOF
+
+3.创建 debian/rules（告诉打包器如何调用 Meson 编译）:
+cat << 'EOF' > debian/rules
+#!/usr/bin/make -f
+%:
+	dh $@ --buildsystem=meson
+EOF
+chmod +x debian/rules
+
+4.创建 debian/changelog（打包工具必需的版本记录）：
+cat << 'EOF' > debian/changelog
+pwvucontrol (0.4.0-1) unstable; urgency=medium
+
+  * Local build for Debian.
+
+ -- Local Builder <builder@localhost>  Thu, 03 Dec 2026 07:30:00 +0100
+EOF
+
+5.执行打包:
+dpkg-buildpackage -us -uc -b
+
+
+______________________________________________________________
+
+如需跳过测试：
+cat << 'EOF' > debian/rules
+#!/usr/bin/make -f
+export DEB_BUILD_OPTIONS=noddebs
+
+%:
+	dh $@ --buildsystem=cmake+ninja
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DQT6=ON -DVERBOSE_CONFIGURE=ON
+
+override_dh_auto_test:
+EOF
+chmod +x debian/rules
+
+继续打包：
+dpkg-buildpackage -us -uc -b -nc

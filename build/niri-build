@@ -1,0 +1,40 @@
+sudo apt update
+sudo apt install -y git rustc cargo pkg-config clang libclang-dev \
+  libwayland-dev libxkbcommon-dev libudev-dev libinput-dev \
+  libgbm-dev libdrm-dev libseat-dev libpipewire-0.3-dev \
+  libpango1.0-dev libcairo2-dev libglib2.0-dev libsystemd-dev \
+  libdisplay-info-dev dpkg-dev
+
+  cargo install cargo-deb
+export PATH="$HOME/.cargo/bin:$PATH"
+
+cd ~/hdd/git-download
+git clone --depth=1 https://github.com
+cd niri
+
+1.在 Cargo.toml 末尾追加 [package.metadata.deb] 配置：
+直接运行以下命令，把所有必需的会话文件、systemd 单元和图标映射进去,：
+
+niri源码有现成的不需要添加了
+
+cat << 'EOF' >> Cargo.toml
+
+[package.metadata.deb]
+maintainer = "Local Builder <builder@localhost>"
+section = "x11"
+priority = "optional"
+depends = "$auto, xwayland-satellite | xwayland, wayland-protocols"
+recommends = "fuzzel, waybar, mako-notifier, swaybg, swaylock"
+assets = [
+    ["target/release/niri", "usr/bin/", "755"],
+    ["resources/niri-session", "usr/bin/", "755"],
+    ["resources/niri.desktop", "usr/share/wayland-sessions/", "644"],
+    ["resources/niri-portals.conf", "usr/share/xdg-desktop-portal/", "644"],
+    ["resources/niri.service", "usr/lib/systemd/user/", "644"],
+    ["resources/niri-shutdown.target", "usr/lib/systemd/user/", "644"],
+    ["resources/default-config.kdl", "usr/share/doc/niri/", "644"],
+]
+EOF
+
+2.编译deb包
+cargo deb
