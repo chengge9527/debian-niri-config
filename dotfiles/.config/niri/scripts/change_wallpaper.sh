@@ -21,7 +21,7 @@ fi
 # 检查壁纸目录是否存在
 if [[ ! -d "$WALL_DIR" ]]; then
     # echo "Error: Wallpaper directory '$WALL_DIR' does not exist." >&2
-    notify-send "错误: 壁纸目录 '$WALL_DIR' 不存在" || true
+    notify-send -u low -t 3000 "错误: 壁纸目录 '$WALL_DIR' 不存在" || true
     exit 1
 fi
 
@@ -32,13 +32,14 @@ mapfile -d '' -t ALL < <(find "$WALL_DIR" -type f \( -iname "*.jpg" -o -iname "*
 # 如果没有找到任何图片
 if [[ ${#ALL[@]} -eq 0 ]]; then
     # echo "No wallpaper images found in '$WALL_DIR'." >&2
-    notify-send "未找到任何图片在 '$WALL_DIR'" || true
+    notify-send -u low -t 3000 "未找到任何图片在 '$WALL_DIR'" || true
     exit 1
 fi
 
 # 过滤掉当前壁纸（使用 -x 精确匹配整行，-F 固定字符串，避免正则和子串误匹配）
 # 注意：如果 CURRENT 为空，grep -vxF "" 会匹配所有非空行，这正是我们想要的
-mapfile -d '' -t CANDIDATES < <(printf '%s\0' "${ALL[@]}" | grep -z -vxF "$CURRENT")
+# mapfile -d '' -t CANDIDATES < <(printf '%s\0' "${ALL[@]}" | grep -z -vxF "$CURRENT")
+mapfile -d '' -t CANDIDATES < <({ printf '%s\0' "${ALL[@]}"; } | grep -z -vxF "$CURRENT" || true)
 
 # 如果过滤后为空（例如只有一张图片，且它就是当前壁纸），则重新使用全部图片
 if [[ ${#CANDIDATES[@]} -eq 0 ]]; then
@@ -60,11 +61,11 @@ if ! awww img "$NEXT" \
     --transition-type grow \
     --transition-duration 2.5; then
     # echo "Error: Failed to change wallpaper using 'awww'." >&2
-    notify-send "错误：更换壁纸失败" || true
+    notify-send -u low -t 3000 "错误: 更换壁纸失败" || true
     # 可选：回滚缓存或记录日志
     exit 1
 fi
 
 # 可选：打印成功信息到 stderr 以避免干扰 stdout（如果脚本被其他程序调用）
 # echo "Wallpaper changed to: $NEXT" >&2
-notify-send "壁纸已更换: $(basename "$NEXT")" || true
+notify-send -u low -t 3000 "壁纸已更换: $(basename "$NEXT")" || true

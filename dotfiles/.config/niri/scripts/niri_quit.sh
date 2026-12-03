@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # 使用 fuzzel 渲染选项
 SELECTION=$(echo -e "取消\n确认" | fuzzel --dmenu --prompt="确认退出niri吗？" --lines 2 --width 25)

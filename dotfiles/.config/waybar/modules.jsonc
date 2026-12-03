@@ -1,6 +1,6 @@
 {
     "custom/launcher": {
-        "format": " ", 
+        "format": "", 
         "on-click": "fuzzel", 
         "on-click-right": "pkill fuzzel", 
         "tooltip": false 
@@ -13,7 +13,7 @@
             "empty": "",      // 没有任何窗口的空工作区：显示空心圆
             "default": "",    // 有窗口但未聚焦（这就是你想要的后台状态）：显示带点的圆
             "active": ""      // 当前正在使用：显示实心圆
-//          "urgent": "󰀦"      // 有紧急通知
+            // "urgent": "󰀦"      // 有紧急通知
         }
     },
 
@@ -23,8 +23,9 @@
     },
 
     "clock": {
-        "tooltip-format": "<tt><small>{calendar}</small></tt>",
-        "format": "{:%m-%d %H:%M}",
+        "locale": "en_US.UTF-8",
+        "tooltip-format": "<small>{calendar}</small>",
+        "format": "{:%Y-%m-%d %H:%M}",
         "calendar": {
             "mode": "year",
             "weeks-pos": "right",
@@ -50,7 +51,7 @@
 
     "custom/weather": {
     "interval": 600,
-    "exec": "~/.config/niri/scripts/chatgpt-hefeng.sh",
+    "exec": "~/.config/niri/scripts/chatgpt-hefeng-apiv1.sh",
     "return-type": "json",
     "tooltip": true,
     "format": "{}"
@@ -83,13 +84,13 @@
         "what": "sleep", // 可选值：idle, sleep, shutdown, handle-lid-switch 等
         "format": "{icon}",
         "format-icons": {
-            "activated": "󰤄",
-            "deactivated": "󰤄"
+            "activated": "󰔡",
+            "deactivated": "󰔢"
         }
     },
 
     "tray": {
-        "spacing": 13  // 托盘内的图标距离
+        "spacing": 10  // 托盘内的图标距离
         // "show-passive-items": true
     }
    

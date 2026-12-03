@@ -1,102 +1,151 @@
 @import "color.css";
 
-*{
-    font-family:    JetBrainsMono NF;
-    font-size: 16px; 
-    font-weight: 600;
+* {
+    font-family: "JetBrainsMono NF";
+    font-size: 16px;
+    font-weight: 700;
 }
 
 window#waybar {
-    background-color: transparent; 
+    background-color: transparent;
     border: none;
 }
 
 window#waybar > box {
-    /* background-color: rgba(30, 30, 46, 0.85); */
-    /* border: 1px solid rgba(255, 255, 255, 0.1); */
-    /* --外层大圆角-- */
-    border-radius: 20px;
-    /* --简化写法：上下 0，左右 20-- */
-    margin: 0px 10px;
-    /* --内边距-- */
-    padding: 0px; 
-    /* --文字颜色-- */
-    color: #fdbb65; 
+    margin: 0 10px;
+    padding: 0;
+    color: #c0caf5;
 }
 
-/* 3. 模块组：负责内部模块的背景和内层圆角 */
-.modules-left,.modules-center,.modules-right {
-    background: rgba(30, 30, 46, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 16px; /* 内层小圆角，与外层形成对比 */
-    padding: 0px 20px;          /*内边距            */
+/* ----------------------------------------- 左侧 模块设置 开始 ----------------------------------------- */
+
+/* 1. 左侧和中间保持整体胶囊，或者根据需要调整 */
+.modules-left,
+.modules-center {
+    background: rgba(26, 27, 38, 0.95);
+    /* border: 1px solid rgba(122, 162, 247, 0.3); */
+    border-radius: 16px;
+    padding: 0 12px;
+    /* margin: 0 2px; */
 }
 
-/* 整个工作区容器 */
+#custom-launcher {
+    /* padding-left: 0px; */
+    padding-right: 4px;
+    color: #d70752;
+}
+
 #workspaces {
-    background-color: transparent;
+    background: transparent;
 }
 
-/* 1. 默认状态（后台有窗口运行） */
 #workspaces button {
-    color: #a6adc8;            /* 浅灰色，因为有窗口，所以亮度稍微高一点 */
-    padding: 0;            
-    min-width: 15px;   
-    min-height: 15px;  
+    color: #565f89;
+    padding: 0;
+    margin-left: 8px;
+    /* min-width: 26px; */
+    /* min-height: 26px; */
     transition: color 0.2s ease;
     box-shadow: none;
     text-shadow: none;
     border: none;
     background: transparent;
-    margin-left: 10px;  
 }
 
-/* 2. 【新增】没有任何窗口的空工作区 */
 #workspaces button.empty {
-    color: rgba(255, 255, 255, 0.3); /* 没窗口时，颜色暗下来，降低存在感 */
+    color: rgba(86, 95, 137, 0.95);
 }
 
-/* 3. 鼠标悬停时 */
 #workspaces button:hover {
-    color: #cdd6f4;            
+    color: #cdd6f4;
 }
 
-/* 4. 当前正在使用（激活）的工作区 */
 #workspaces button.active {
-    color: #24a0ed;
+    color: #89b4fa;
 }
 
-/* ------启动模块------ */
-#custom-launcher {
-    color: #24a0ed;
+/* ----------------------------------------- 左侧 模块设置 结束 ----------------------------------------- */
+
+/* ----------------------------------------- 中间 模块设置 开始 ----------------------------------------- */
+
+/* .modules-center { */
+/*     background: rgba(30, 30, 46, 0.7); */
+/*     border: 1px solid rgba(255, 255, 255, 0.1); */
+/*     border-radius: 16px; */
+/*     padding: 0 12px; */
+/*     margin: 0 2px; */
+/* } */
+
+/* ----------------------------------------- 中间 模块设置 结束 ----------------------------------------- */
+
+/* ----------------------------------------- 右侧 模块设置 开始 ----------------------------------------- */
+
+/* 2. 取消右侧容器整体的背景，让其内部子模块独立 */
+.modules-right {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
 }
 
+/* 3. 为右侧的每一个模块设置独立的胶囊样式 */
 #network,
 #custom-weather,
 #cpu,
 #memory,
 #pulseaudio,
 #tray {
-    margin-right: 15px;
+    background: rgba(26, 27, 38, 0.95);
+    /* border: 1px solid rgba(122, 162, 247, 0.3); */
+    border-radius: 16px;       /* 胶囊圆角 */
+    padding: 0 12px;           /* 左右内边距，控制胶囊宽度 */
+    margin: 0 2px;             /* 模块之间的间距 */
 }
 
+#inhibitor {
+    background: rgba(26, 27, 38, 0.95);
+    /* border: 1px solid rgba(122, 162, 247, 0.3); */
+    border-radius: 16px;
+    padding-left: 8px;
+    padding-right: 12px;
+    margin: 0 2px;
+}
+
+/* ----------------------------------------- 右侧 模块设置 结束 ----------------------------------------- */
+
+/* 模块独立颜色 */
 #clock {
-    color: #A6E3A1;
+    color: #bb9af7;
 }
 
 #network {
-    color: #fffd6d;
-    /* color: #89b4fa; */
+    color: #f6c3eb;
 }
 
-/* 晴 */
-#custom-weather.clear1 {
-    color: #f9d71c; /* 亮黄色 */
+#cpu {
+    color: #9ece6a;
 }
 
+#memory {
+    color: #e0af68;
+}
+
+#pulseaudio {
+    color: #ff9e64;
+}
+
+#tray,
+#inhibitor {
+    color: #c0caf5;
+}
+
+#inhibitor.activated {
+    color: #f7768e;
+}
+
+/* Weather */
 #custom-weather.clear {
     color: @weather-clear;
-    text-shadow: 0 0 5px rgba(241, 196, 15, 0.5);
 }
 
 #custom-weather.clouds {
@@ -105,7 +154,6 @@ window#waybar > box {
 
 #custom-weather.thunderstorm {
     color: @weather-thunderstorm;
-    text-shadow: 0 0 8px rgba(142, 68, 173, 0.6);
 }
 
 #custom-weather.rain {
@@ -130,33 +178,15 @@ window#waybar > box {
 
 #custom-weather.hot {
     color: @weather-hot;
-    text-shadow: 0 0 10px rgba(231, 76, 60, 0.7);
 }
 
 #custom-weather.cold {
     color: @weather-cold;
 }
 
-#cpu,
-#memory,
-#pulseaudio {
-    color: #fdbb65;
-}
-
-#tray {
-    color: #E0E0E0;
-}
-
-#inhibitor {
-    color: #E0E0E0;
-}
-
-#inhibitor.activated{
-    color: #FF8900;
-}
-
+/* Tooltip */
 tooltip {
-   background: rgba(0, 0, 0, 0.8);
-   border-radius: 8px;
-   padding: 10px;
+    background: rgba(0, 0, 0, 0.9);
+    border-radius: 8px;
+    padding: 10px;
 }
