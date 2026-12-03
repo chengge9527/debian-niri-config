@@ -1,0 +1,23 @@
+1. 普通卸载（保留配置文件）
+使用 remove 命令，它只会删除软件的程序文件和数据，但会保留配置文件。这对于日后可能重新安装并希望沿用旧设置的情况很方便。
+
+bash
+sudo apt remove <软件包名>
+例如，卸载 vim：sudo apt remove vim
+
+2. 彻底卸载（删除配置文件）
+如果希望将软件及其所有系统级配置文件（如 /etc 下的相关文件）一并清除，使用 purge 命令。
+
+bash
+sudo apt purge <软件包名>
+例如，彻底删除 vim：sudo apt purge vim
+
+3. 自动清理无用依赖
+卸载软件后，可能会留下一些当初为满足该软件依赖而自动安装、但现在已不再被任何软件需要的“孤立包”。用 autoremove 可以安全地清理它们，释放磁盘空间。
+
+bash
+sudo apt autoremove
+如果想连同这些孤立包的配置文件也一起清除，可以使用：
+
+bash
+sudo apt autoremove --purge

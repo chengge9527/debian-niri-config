@@ -1,0 +1,59 @@
+显卡驱动： firmware-amd-graphics mesa-va-drivers vainfo
+
+时间服务器：（timedatectl set-ntp yes）
+	 sudo apt install systemd-timesyncd
+
+
+neovim 插件报错输入
+    :lua require('nvim-treesitter').install({ 'lua', 'markdown', 'markdown_inline' }):wait(300000)
+
+
+
+sudo cp /etc/apt/sources.list /etc/apt/sources.list.bak
+sudo nano /etc/apt/sources.list
+
+deb https://mirrors.ustc.edu.cn/debian/ forky main contrib non-free non-free-firmware
+deb https://mirrors.ustc.edu.cn/debian/ forky-updates main contrib non-free non-free-firmware
+deb https://mirrors.ustc.edu.cn/debian-security/ forky-security main contrib non-free non-free-firmware
+
+sudo sed -i 's/https:/http:/g' /etc/apt/sources.list
+sudo sed -i 's/https:/http:/g' /etc/apt/sources.list.d/*.list 2>/dev/null
+
+sudo apt update
+sudo apt install --reinstall ca-certificates
+
+sudo sed -i 's/http:/https:/g' /etc/apt/sources.list
+sudo sed -i 's/http:/https:/g' /etc/apt/sources.list.d/*.list 2>/dev/null
+# 同样记得恢复 debian.sources 中的 https
+
+sudo apt update
+
+******************************************************************************
+Types: deb
+URIs: https://mirrors.ustc.edu.cn/debian
+Suites: forky forky-updates
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+
+Types: deb
+URIs: https://mirrors.ustc.edu.cn/debian-security
+Suites: forky-security
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+*****************************************************************************
+
+
+查看自动安装的包是被哪个包安装的：
+apt-cache rdepends --installed 包名
+
+
+永久解决‌：编辑 ~/.bashrc，在末尾加 export PATH=$PATH:/sbin:/usr/sbin，再执行 source ~/.bashrc。
+
+
+root鉴权：
+    sudo apt install mate-polkit
+    spawn-at-startup "/usr/libexec/polkit-mate-authentication-agent-1"
+
+debian 卸载孤包:
+    sudo apt autoremove --dry-run
+    sudo apt autoremove --purge
