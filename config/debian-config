@@ -57,3 +57,6 @@ root鉴权：
 debian 卸载孤包:
     sudo apt autoremove --dry-run
     sudo apt autoremove --purge
+
+查看缺少依赖:
+    ldd ./waybar | grep "not found"
