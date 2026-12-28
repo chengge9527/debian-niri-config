@@ -1,2 +1,20 @@
-default-timeout=8000
+font=JetBrainsMono Nerd Font 10
+background-color=#1a1b26f0
+text-color=#a9b1d6
+border-color=#7aa2f7
+border-size=2
 border-radius=8
+padding=12
+margin=10
+default-timeout=8000
+
+[urgency=low]
+border-color=#565f89
+
+[urgency=normal]
+border-color=#7aa2f7
+
+[urgency=critical]
+border-color=#f7768e
+default-timeout=0
+
