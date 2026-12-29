@@ -1,0 +1,41 @@
+/* ============================================================
+   Tokyo Night · 全局色板
+   ============================================================ */
+
+/* 背景 / 材质 */
+@define-color bg-base        #1a1b26;
+@define-color bg-surface     rgba(26, 27, 38, 0.95);
+@define-color bg-hover       rgba(36, 40, 59, 0.95);
+@define-color bg-tooltip     rgba(16, 17, 26, 0.92);
+
+/* 描边 */
+@define-color border         rgba(122, 162, 247, 0.18);
+@define-color border-strong  rgba(122, 162, 247, 0.40);
+
+/* 文字 */
+@define-color fg             #c0caf5;
+@define-color fg-dim         #a9b1d6;
+@define-color muted          #565f89;
+@define-color faint          #3b4261;
+
+/* 强调色 */
+@define-color blue           #7aa2f7;
+@define-color cyan           #7dcfff;
+@define-color purple         #bb9af7;
+@define-color green          #9ece6a;
+@define-color yellow         #e0af68;
+@define-color orange         #ff9e64;
+@define-color red            #f7768e;
+@define-color magenta        #ff007c;
+
+/* 天气状态色 */
+@define-color weather-clear       #e0af68;   /* 晴 - 暖金 */
+@define-color weather-clouds      #9aa5ce;   /* 多云 - 雾蓝灰 */
+@define-color weather-thunderstorm #bb9af7;  /* 雷雨 - 亮紫 */
+@define-color weather-rain        #7dcfff;   /* 雨 - 天蓝 */
+@define-color weather-snow        #c0caf5;   /* 雪 - 冰蓝白 */
+@define-color weather-fog         #565f89;   /* 雾 - 深蓝灰 */
+@define-color weather-haze        #ff9e64;   /* 霾 - 柔橙 */
+@define-color weather-dust        #e0af68;   /* 尘 - 暗琥珀 */
+@define-color weather-hot         #f7768e;   /* 热 - 霓虹红 */
+@define-color weather-cold        #7aa2f7;   /* 冷 - 极光蓝 */
